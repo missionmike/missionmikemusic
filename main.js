@@ -2,6 +2,7 @@ const catalogRoot = document.querySelector("#catalog");
 const filtersRoot = document.querySelector("#filters");
 const yearsRoot = document.querySelector("#years");
 const artistName = document.querySelector("#artist-name");
+const statsRoot = document.querySelector("#catalog-stats");
 const player = document.querySelector("#player");
 const playerLabel = document.querySelector("#player-label");
 const audio = document.querySelector("#audio");
@@ -65,6 +66,8 @@ function render() {
     )
     .map(({ album }) => album);
 
+  renderStats(albums);
+
   const tags = uniqueTags(albums);
   filtersRoot.replaceChildren(
     tags.length ? tagFilter(tags) : document.createDocumentFragment(),
@@ -96,6 +99,29 @@ function render() {
   renderYears(visible.map(({ album }) => album));
   syncPlayButton();
   syncYearTimeline();
+}
+
+function renderStats(albums) {
+  const collections = albums.length;
+  const tracks = albums.reduce((total, album) => total + album.songs.length, 0);
+  statsRoot.replaceChildren(
+    statCount(collections),
+    document.createTextNode(` ${plural(collections, "collection")} · `),
+    statCount(tracks),
+    document.createTextNode(` ${plural(tracks, "track")}`),
+  );
+  statsRoot.hidden = false;
+}
+
+function statCount(count) {
+  const countNode = document.createElement("span");
+  countNode.className = "stat-count";
+  countNode.textContent = String(count);
+  return countNode;
+}
+
+function plural(count, word) {
+  return count === 1 ? word : `${word}s`;
 }
 
 function uniqueTags(albums) {
