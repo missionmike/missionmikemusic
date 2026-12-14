@@ -59,6 +59,16 @@ footer,
   color: var(--muted);
 }
 
+.kicker a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.kicker a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 h1 {
   margin: 1.8rem 0 0.7rem;
   font-family: "Mission Mike", "Iowan Old Style", Palatino, Georgia, serif;
@@ -368,6 +378,64 @@ footer p {
   margin: 0;
 }
 
+footer a,
+.license a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+footer a:hover,
+.license a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.kicker a:focus-visible,
+footer a:focus-visible,
+.license a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.license h2 {
+  margin: 2.1rem 0 0.65rem;
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.license p {
+  margin: 0 0 0.9rem;
+}
+
+.license ul {
+  margin: 0 0 0.9rem;
+  padding-left: 1.15rem;
+}
+
+.license li {
+  margin: 0.4rem 0;
+  padding-left: 0.2rem;
+}
+
+.license li strong {
+  font-weight: 600;
+}
+
+.license-meta {
+  color: var(--muted);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+.credit {
+  margin: 0 0 0.9rem;
+  padding: 0.15rem 0 0.15rem 0.9rem;
+  border-left: 2px solid var(--accent);
+}
+
 .player {
   position: sticky;
   bottom: 0;
@@ -416,7 +484,7 @@ footer p {
 }
 
 @media (max-width: 860px) {
-  .wrap {
+  body:not(.page-license) .wrap {
     padding-right: 4.4rem;
   }
 }
@@ -424,6 +492,9 @@ footer p {
 @media (max-width: 640px) {
   .wrap {
     padding-top: 2.2rem;
+  }
+
+  body:not(.page-license) .wrap {
     padding-right: 4.4rem;
   }
 
