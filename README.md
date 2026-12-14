@@ -82,7 +82,7 @@ Set a streaming field to `null` when that release is not on the service:
 
 1. Upload the MP3, and the WAV if you want one available, to a host that can serve a public file URL.
 2. Append an album object to the `albums` array in `catalog.json`.
-3. Deploy the site.
+3. Push to `main`. GitHub Actions publishes the site.
 
 ## Preview locally
 
@@ -96,7 +96,13 @@ Then visit [http://localhost:8080](http://localhost:8080).
 
 ## Hosting
 
-Deploy this directory as a static site and point `music.missionmike.dev` at it. The host should serve `index.html` for `/` and `catalog.json` as a file.
+Pushes to `main` publish this directory with [`.github/workflows/pages.yml`](.github/workflows/pages.yml). GitHub Pages serves `index.html` for `/` and `catalog.json` as a file at [music.missionmike.dev](https://music.missionmike.dev).
+
+The custom domain is set in the repository’s Pages settings. Actions ignores a `CNAME` file. DNS for the subdomain is one record:
+
+| Name                    | Type    | Value                  |
+| ----------------------- | ------- | ---------------------- |
+| `music.missionmike.dev` | `CNAME` | `missionmike.github.io` |
 
 To check the catalog against the schema:
 
