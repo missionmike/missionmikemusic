@@ -129,6 +129,6 @@ npx ajv-cli validate -s catalog.schema.json -d catalog.json --spec=draft2020
 - `main.js` — loads and renders the catalog
 - `catalog.json` — the releases
 - `catalog.schema.json` — schema for the catalog
-- `favicon.svg` — tab icon
+- `favicon.ico` — tab icon
 - `.github/workflows/pages.yml` — publishes the site to GitHub Pages
 - `.github/workflows/lint.yml` — runs ESLint and Prettier
