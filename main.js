@@ -36,7 +36,10 @@ init();
 
 async function init() {
   try {
-    const response = await fetch("catalog.json");
+    const response = await fetch(
+      `catalog.json?v=${window.assetVersion || Date.now()}`,
+      { cache: "reload" },
+    );
     if (!response.ok) throw new Error("Catalog request failed");
     catalog = await response.json();
     if (!catalog || !Array.isArray(catalog.albums))

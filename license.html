@@ -9,7 +9,17 @@
       content="Free license to use Mission Mike music as background audio in videos, livestreams, podcasts, and personal projects."
     />
     <meta name="theme-color" content="#f3ecdf" />
-    <link rel="stylesheet" href="styles.css" />
+    <script>
+      window.assetVersion = Date.now();
+      document.write(
+        '<link rel="stylesheet" href="styles.css?v=' +
+          window.assetVersion +
+          '">',
+      );
+    </script>
+    <noscript>
+      <link rel="stylesheet" href="styles.css" />
+    </noscript>
   </head>
   <body class="page-license">
     <div class="wrap">
