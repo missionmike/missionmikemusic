@@ -1713,7 +1713,7 @@
           "appleMusic": "https://music.apple.com/us/album/crystalline/1612357938?i=1612357942",
           "spotify": null,
           "mp3": null,
-          "tags": ["R&B Instrumental", "Electronic", "Ambient"]
+          "tags": ["R&B", "Electronic", "Ambient"]
         },
         {
           "title": "Development",
@@ -2091,7 +2091,7 @@
           "appleMusic": "https://music.apple.com/us/album/morgans-song/1612347599?i=1612347850",
           "spotify": null,
           "mp3": null,
-          "tags": ["Hip Hop / Rap", "R&B Beat", "Instrumental"]
+          "tags": ["Hip Hop / Rap", "R&B", "Instrumental"]
         },
         {
           "title": "New Skate",

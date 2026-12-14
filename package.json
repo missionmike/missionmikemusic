@@ -2,6 +2,7 @@
   "name": "missionmikemusic",
   "private": true,
   "scripts": {
+    "preview": "python3 -m http.server 8787",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

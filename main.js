@@ -1,5 +1,6 @@
 const catalogRoot = document.querySelector("#catalog");
 const filtersRoot = document.querySelector("#filters");
+const yearsRoot = document.querySelector("#years");
 const artistName = document.querySelector("#artist-name");
 const player = document.querySelector("#player");
 const playerLabel = document.querySelector("#player-label");
@@ -16,6 +17,19 @@ audio.addEventListener("ended", () => {
   setPlayButton(activeButton, false);
   activeButton = null;
 });
+
+let yearFrame = 0;
+window.addEventListener(
+  "scroll",
+  () => {
+    if (yearFrame) return;
+    yearFrame = requestAnimationFrame(() => {
+      yearFrame = 0;
+      syncYearTimeline();
+    });
+  },
+  { passive: true },
+);
 
 init();
 
@@ -65,11 +79,13 @@ function render() {
 
   if (!albums.length) {
     catalogRoot.replaceChildren(statusMessage("No releases yet."));
+    renderYears([]);
     return;
   }
 
   if (!visible.length) {
     catalogRoot.replaceChildren(statusMessage("No songs with that tag."));
+    renderYears([]);
     return;
   }
 
@@ -77,7 +93,9 @@ function render() {
   for (const entry of visible)
     list.append(albumSection(entry.album, entry.songs));
   catalogRoot.replaceChildren(list);
+  renderYears(visible.map(({ album }) => album));
   syncPlayButton();
+  syncYearTimeline();
 }
 
 function uniqueTags(albums) {
@@ -125,10 +143,80 @@ function songMatches(song) {
   );
 }
 
+function renderYears(albums) {
+  const years = [];
+  for (const album of albums) {
+    if (typeof album.year !== "number") continue;
+    if (years.at(-1) !== album.year) years.push(album.year);
+  }
+
+  if (!years.length) {
+    yearsRoot.hidden = true;
+    yearsRoot.replaceChildren();
+    return;
+  }
+
+  const list = document.createElement("ol");
+  for (const year of years) {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.year = String(year);
+    button.textContent = String(year);
+    button.addEventListener("click", () => scrollToYear(year));
+    item.append(button);
+    list.append(item);
+  }
+  yearsRoot.replaceChildren(list);
+  yearsRoot.hidden = false;
+}
+
+function scrollToYear(year) {
+  const target = firstAlbumOfYear(year);
+  if (!target) return;
+  markYear(year);
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  target.scrollIntoView({
+    behavior: reduceMotion ? "auto" : "smooth",
+    block: "start",
+  });
+}
+
+function firstAlbumOfYear(year) {
+  const key = String(year);
+  return [...catalogRoot.querySelectorAll(".album")].find(
+    (section) => section.dataset.year === key,
+  );
+}
+
+function syncYearTimeline() {
+  if (yearsRoot.hidden) return;
+  const sections = [...catalogRoot.querySelectorAll(".album[data-year]")];
+  if (!sections.length) return;
+  const marker = 96;
+  let current = sections[0];
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top <= marker) current = section;
+  }
+  markYear(current.dataset.year);
+}
+
+function markYear(year) {
+  const key = String(year);
+  for (const button of yearsRoot.querySelectorAll("button")) {
+    if (button.dataset.year === key)
+      button.setAttribute("aria-current", "location");
+    else button.removeAttribute("aria-current");
+  }
+}
+
 function albumSection(album, songs) {
   const section = document.createElement("section");
   section.className = "album";
   section.id = albumSlug(album);
+  if (typeof album.year === "number") section.dataset.year = String(album.year);
 
   const head = document.createElement("div");
   head.className = "album-head";

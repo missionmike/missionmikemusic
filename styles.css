@@ -1,9 +1,18 @@
+@font-face {
+  font-family: "Mission Mike";
+  src: url("MissionMike-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --paper: #f3ecdf;
   --ink: #1b1714;
   --muted: #6b6156;
   --line: #d9cfc0;
   --accent: #8f2d1b;
+  --year: #f03a24;
   --panel: #1b1714;
   --panel-ink: #f3ecdf;
   color-scheme: light;
@@ -32,6 +41,7 @@ body {
 .platforms,
 .song,
 .filters,
+.year-timeline,
 .player,
 footer,
 .status,
@@ -49,11 +59,14 @@ footer,
 }
 
 h1 {
-  margin: 0.4rem 0 0.8rem;
-  font-weight: 500;
+  margin: 1.8rem 0 0.7rem;
+  font-family: "Mission Mike", "Iowan Old Style", Palatino, Georgia, serif;
+  font-weight: 400;
+  font-synthesis: none;
   font-size: clamp(3.2rem, 10vw, 5.6rem);
-  letter-spacing: -0.035em;
-  line-height: 0.88;
+  letter-spacing: 0;
+  line-height: 1.05;
+  text-transform: uppercase;
 }
 
 .lede {
@@ -110,6 +123,87 @@ h1 {
 .album {
   padding: 1.6rem 0 0.4rem;
   border-top: 1px solid var(--ink);
+  scroll-margin-top: 1.25rem;
+}
+
+.year-timeline {
+  position: fixed;
+  z-index: 2;
+  top: 1rem;
+  right: 0.7rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.year-timeline[hidden] {
+  display: none;
+}
+
+body:has(.player:not([hidden])) .year-timeline {
+  bottom: 5rem;
+}
+
+.year-timeline ol {
+  position: relative;
+  margin: 0;
+  padding: 0.2rem 0;
+  list-style: none;
+  border-left: 1px solid var(--line);
+  max-height: 100%;
+  overflow: auto;
+  pointer-events: auto;
+}
+
+.year-timeline li {
+  position: relative;
+}
+
+.year-timeline li::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--muted);
+  transform: translateY(-50%);
+}
+
+.year-timeline button {
+  display: block;
+  margin-left: 0.7rem;
+  padding: 0.52rem 0.15rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.year-timeline button:hover {
+  color: var(--ink);
+}
+
+.year-timeline button[aria-current="location"],
+.year-timeline button[aria-current="location"]:hover {
+  color: var(--year);
+}
+
+.year-timeline li:has(button[aria-current="location"])::before {
+  background: var(--year);
+  box-shadow: none;
+}
+
+.year-timeline button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .album-head {
@@ -240,6 +334,7 @@ footer p {
 .player {
   position: sticky;
   bottom: 0;
+  z-index: 3;
   display: flex;
   gap: 1rem;
   align-items: center;
@@ -283,9 +378,16 @@ footer p {
   padding: 0 1.4rem;
 }
 
+@media (max-width: 860px) {
+  .wrap {
+    padding-right: 4.4rem;
+  }
+}
+
 @media (max-width: 640px) {
   .wrap {
     padding-top: 2.2rem;
+    padding-right: 4.4rem;
   }
 
   .album-head {

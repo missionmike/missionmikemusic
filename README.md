@@ -89,10 +89,10 @@ Set a streaming field to `null` when that release is not on the service:
 The page loads `catalog.json` with `fetch`, so open it through a local server:
 
 ```bash
-python3 -m http.server 8080
+npm run preview
 ```
 
-Then visit [http://localhost:8080](http://localhost:8080).
+Then visit [http://localhost:8787](http://localhost:8787).
 
 ## Checks
 
