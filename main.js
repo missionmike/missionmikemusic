@@ -24,14 +24,17 @@ async function init() {
     const response = await fetch("catalog.json");
     if (!response.ok) throw new Error("Catalog request failed");
     catalog = await response.json();
-    if (!catalog || !Array.isArray(catalog.albums)) throw new Error("Invalid catalog");
+    if (!catalog || !Array.isArray(catalog.albums))
+      throw new Error("Invalid catalog");
     if (typeof catalog.artist === "string" && catalog.artist.trim()) {
       artistName.textContent = catalog.artist.trim();
       document.title = `${catalog.artist.trim()} — Music`;
     }
     render();
   } catch {
-    catalogRoot.replaceChildren(status("The catalog could not be loaded."));
+    catalogRoot.replaceChildren(
+      statusMessage("The catalog could not be loaded."),
+    );
   }
 }
 
@@ -39,12 +42,19 @@ function render() {
   usedSlugs = new Set();
   const albums = catalog.albums
     .map((album, index) => ({ album, index }))
-    .filter(({ album }) => album && typeof album.title === "string" && Array.isArray(album.songs))
-    .sort((a, b) => (b.album.year || 0) - (a.album.year || 0) || a.index - b.index)
+    .filter(
+      ({ album }) =>
+        album && typeof album.title === "string" && Array.isArray(album.songs),
+    )
+    .sort(
+      (a, b) => (b.album.year || 0) - (a.album.year || 0) || a.index - b.index,
+    )
     .map(({ album }) => album);
 
   const tags = uniqueTags(albums);
-  filtersRoot.replaceChildren(tags.length ? tagFilter(tags) : document.createDocumentFragment());
+  filtersRoot.replaceChildren(
+    tags.length ? tagFilter(tags) : document.createDocumentFragment(),
+  );
 
   const visible = albums
     .map((album) => ({
@@ -54,17 +64,18 @@ function render() {
     .filter(({ songs }) => songs.length);
 
   if (!albums.length) {
-    catalogRoot.replaceChildren(status("No releases yet."));
+    catalogRoot.replaceChildren(statusMessage("No releases yet."));
     return;
   }
 
   if (!visible.length) {
-    catalogRoot.replaceChildren(status("No songs with that tag."));
+    catalogRoot.replaceChildren(statusMessage("No songs with that tag."));
     return;
   }
 
   const list = document.createElement("div");
-  for (const entry of visible) list.append(albumSection(entry.album, entry.songs));
+  for (const entry of visible)
+    list.append(albumSection(entry.album, entry.songs));
   catalogRoot.replaceChildren(list);
   syncPlayButton();
 }
@@ -108,7 +119,10 @@ function numberedSongs(songs) {
 
 function songMatches(song) {
   if (activeTag === "all") return true;
-  return Array.isArray(song.tags) && song.tags.some((tag) => typeof tag === "string" && tag.trim() === activeTag);
+  return (
+    Array.isArray(song.tags) &&
+    song.tags.some((tag) => typeof tag === "string" && tag.trim() === activeTag)
+  );
 }
 
 function albumSection(album, songs) {
@@ -132,7 +146,8 @@ function albumSection(album, songs) {
   if (platforms) head.append(platforms);
   section.append(head);
 
-  for (const entry of songs) section.append(songRow(album, entry.song, entry.number));
+  for (const entry of songs)
+    section.append(songRow(album, entry.song, entry.number));
   return section;
 }
 
@@ -173,7 +188,9 @@ function songRow(album, song, number) {
   title.textContent = song.title || "Untitled";
   body.append(title);
 
-  const tags = Array.isArray(song.tags) ? song.tags.filter((tag) => typeof tag === "string" && tag.trim()) : [];
+  const tags = Array.isArray(song.tags)
+    ? song.tags.filter((tag) => typeof tag === "string" && tag.trim())
+    : [];
   if (tags.length) {
     const list = document.createElement("ul");
     list.className = "tags";
@@ -286,7 +303,8 @@ function togglePlayback(button, album, song) {
     return;
   }
 
-  if (activeButton && activeButton !== button) setPlayButton(activeButton, false);
+  if (activeButton && activeButton !== button)
+    setPlayButton(activeButton, false);
   activeButton = button;
 
   if (audio.dataset.source !== song.mp3) {
@@ -334,7 +352,7 @@ function albumSlug(album) {
   return slug;
 }
 
-function status(text) {
+function statusMessage(text) {
   const paragraph = document.createElement("p");
   paragraph.className = "status";
   paragraph.textContent = text;

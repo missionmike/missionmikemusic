@@ -94,14 +94,26 @@ python3 -m http.server 8080
 
 Then visit [http://localhost:8080](http://localhost:8080).
 
+## Checks
+
+[`.github/workflows/lint.yml`](.github/workflows/lint.yml) runs ESLint and Prettier on pull requests into `main`, and again when commits land on `main`.
+
+```bash
+npm ci
+npm run lint
+npm run format:check
+```
+
+`npm run format` rewrites files so they match Prettier.
+
 ## Hosting
 
 Pushes to `main` publish this directory with [`.github/workflows/pages.yml`](.github/workflows/pages.yml). GitHub Pages serves `index.html` for `/` and `catalog.json` as a file at [music.missionmike.dev](https://music.missionmike.dev).
 
 The custom domain is set in the repository’s Pages settings. Actions ignores a `CNAME` file. DNS for the subdomain is one record:
 
-| Name                    | Type    | Value                  |
-| ----------------------- | ------- | ---------------------- |
+| Name                    | Type    | Value                   |
+| ----------------------- | ------- | ----------------------- |
 | `music.missionmike.dev` | `CNAME` | `missionmike.github.io` |
 
 To check the catalog against the schema:
@@ -118,3 +130,5 @@ npx ajv-cli validate -s catalog.schema.json -d catalog.json --spec=draft2020
 - `catalog.json` — the releases
 - `catalog.schema.json` — schema for the catalog
 - `favicon.svg` — tab icon
+- `.github/workflows/pages.yml` — publishes the site to GitHub Pages
+- `.github/workflows/lint.yml` — runs ESLint and Prettier
