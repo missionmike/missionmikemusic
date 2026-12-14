@@ -302,8 +302,70 @@ function songRow(album, song, number) {
     actions.append(fileLink(song.wav, "WAV"));
   }
 
-  row.append(index, body, actions);
+  row.append(songArt(song), index, body, actions);
   return row;
+}
+
+function songArt(song) {
+  const id = youtubeVideoId(song.youtube);
+  if (!id) {
+    const placeholder = document.createElement("span");
+    placeholder.className = "song-art";
+    placeholder.setAttribute("aria-hidden", "true");
+    return placeholder;
+  }
+
+  const title = song.title || "Untitled";
+  const link = document.createElement("a");
+  link.className = "song-art";
+  link.href = song.youtube.trim();
+  link.target = "_blank";
+  link.rel = "noreferrer";
+  link.setAttribute("aria-label", `${title} thumbnail on YouTube`);
+
+  const image = document.createElement("img");
+  image.src = `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+  image.alt = "";
+  image.width = 320;
+  image.height = 180;
+  image.loading = "lazy";
+  image.decoding = "async";
+  image.addEventListener("error", () => {
+    image.remove();
+  });
+  link.append(image);
+  return link;
+}
+
+function youtubeVideoId(url) {
+  if (typeof url !== "string" || !url.trim()) return null;
+  let parsed;
+  try {
+    parsed = new URL(url.trim());
+  } catch {
+    return null;
+  }
+
+  const host = parsed.hostname.replace(/^www\./, "");
+  let id = "";
+  if (host === "youtu.be") {
+    id = parsed.pathname.split("/").filter(Boolean)[0] || "";
+  } else if (
+    host === "youtube.com" ||
+    host === "m.youtube.com" ||
+    host === "music.youtube.com"
+  ) {
+    id = parsed.searchParams.get("v") || "";
+    if (!id) {
+      const parts = parsed.pathname.split("/").filter(Boolean);
+      const marker = parts.findIndex((part) =>
+        ["embed", "shorts", "live", "v"].includes(part),
+      );
+      if (marker >= 0) id = parts[marker + 1] || "";
+    }
+  }
+
+  return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
 }
 
 function serviceLinks(song) {
