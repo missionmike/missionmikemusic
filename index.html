@@ -9,17 +9,7 @@
       content="Public catalog of music by Mission Mike. Listen, download, and open releases on YouTube, Apple Music, and Spotify."
     />
     <meta name="theme-color" content="#f3ecdf" />
-    <script>
-      window.assetVersion = Date.now();
-      document.write(
-        '<link rel="stylesheet" href="styles.css?v=' +
-          window.assetVersion +
-          '">',
-      );
-    </script>
-    <noscript>
-      <link rel="stylesheet" href="styles.css" />
-    </noscript>
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <div class="wrap">
@@ -50,10 +40,6 @@
         This catalog needs JavaScript to read catalog.json.
       </p>
     </noscript>
-    <script>
-      const script = document.createElement("script");
-      script.src = "main.js?v=" + (window.assetVersion || Date.now());
-      document.body.appendChild(script);
-    </script>
+    <script src="main.js"></script>
   </body>
 </html>
