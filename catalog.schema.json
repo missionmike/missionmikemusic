@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://music.missionmike.dev/catalog.schema.json",
+  "title": "Mission Mike music catalog",
+  "description": "Public catalog of albums served at music.missionmike.dev.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["artist", "albums"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "artist": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Name shown at the top of the site."
+    },
+    "albums": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/album"
+      }
+    }
+  },
+  "$defs": {
+    "album": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "year", "songs", "youtube", "appleMusic", "spotify"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2100
+        },
+        "youtube": {
+          "description": "YouTube playlist URL, or null when there isn't one.",
+          "type": ["string", "null"],
+          "format": "uri-reference"
+        },
+        "appleMusic": {
+          "description": "Apple Music URL, or null when the album is not on Apple Music.",
+          "type": ["string", "null"],
+          "format": "uri-reference"
+        },
+        "spotify": {
+          "description": "Spotify URL, or null when the album is not on Spotify.",
+          "type": ["string", "null"],
+          "format": "uri-reference"
+        },
+        "songs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/song"
+          }
+        }
+      }
+    },
+    "song": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "mp3", "tags", "youtube", "appleMusic", "spotify"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "youtube": {
+          "description": "Direct YouTube video URL, or null when there isn't one.",
+          "type": ["string", "null"],
+          "format": "uri-reference"
+        },
+        "appleMusic": {
+          "description": "Direct Apple Music track URL, or null when the track is not on Apple Music.",
+          "type": ["string", "null"],
+          "format": "uri-reference"
+        },
+        "spotify": {
+          "description": "Direct Spotify track URL, or null when the track is not on Spotify.",
+          "type": ["string", "null"],
+          "format": "uri-reference"
+        },
+        "mp3": {
+          "description": "Direct URL of a downloadable MP3, or null when the file is not hosted yet.",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "format": "uri-reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "wav": {
+          "description": "Direct URL of a WAV master. Omit or set null when there is no WAV.",
+          "type": ["string", "null"],
+          "format": "uri-reference"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}
