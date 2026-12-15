@@ -106,11 +106,19 @@ header {
   font-variant-numeric: tabular-nums;
 }
 
+#filters:not(:empty) {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0 0 1.4rem;
+  padding: 0.45rem 0 0.6rem;
+  background: var(--paper);
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin: 0 0 1.4rem;
 }
 
 .filters button,
@@ -147,15 +155,15 @@ header {
 .song-actions button:focus-visible,
 .song-actions a:focus-visible,
 .song-art:focus-visible,
+.album-youtube:focus-visible,
 .platforms a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
 .album {
-  padding: 1.6rem 0 0.4rem;
-  border-top: 1px solid var(--ink);
-  scroll-margin-top: 1.25rem;
+  padding: 0 0 0.4rem;
+  scroll-margin-top: var(--filters-height, 0px);
 }
 
 .year-timeline {
@@ -239,10 +247,34 @@ body:has(.player:not([hidden])) .year-timeline {
 }
 
 .album-head {
+  position: sticky;
+  top: var(--filters-height, 0px);
+  z-index: 1;
   display: grid;
-  grid-template-columns: 4.2rem 1fr;
+  grid-template-columns: 4.2rem minmax(0, 1fr) auto;
   gap: 0.8rem 1rem;
-  align-items: baseline;
+  align-items: center;
+  padding: 1.05rem 0 0.35rem;
+  border-top: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.album-youtube {
+  grid-column: 3;
+  grid-row: 1;
+  display: inline-flex;
+  color: var(--ink);
+  line-height: 0;
+}
+
+.album-youtube:hover {
+  color: var(--accent);
+}
+
+.album-youtube svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  display: block;
 }
 
 .album-year {
@@ -483,6 +515,19 @@ footer a:focus-visible,
   padding: 0 1.4rem;
 }
 
+@media (min-width: 861px) {
+  body:not(.page-license) .wrap {
+    max-width: none;
+    padding-left: 2rem;
+    padding-right: 5rem;
+  }
+
+  body:not(.page-license) .player {
+    padding-left: 2rem;
+    padding-right: 5rem;
+  }
+}
+
 @media (max-width: 860px) {
   body:not(.page-license) .wrap {
     padding-right: 4.4rem;
@@ -499,12 +544,18 @@ footer a:focus-visible,
   }
 
   .album-head {
-    grid-template-columns: 1fr;
-    gap: 0.2rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.2rem 0.8rem;
   }
 
+  .album-year,
   .platforms {
-    grid-column: 1;
+    grid-column: 1 / -1;
+  }
+
+  .album-youtube {
+    grid-column: 2;
+    grid-row: 2;
   }
 
   .song {

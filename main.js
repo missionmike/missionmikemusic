@@ -32,6 +32,11 @@ window.addEventListener(
   { passive: true },
 );
 
+new ResizeObserver(() => {
+  syncStickyOffset();
+  syncYearTimeline();
+}).observe(filtersRoot);
+
 init();
 
 async function init() {
@@ -72,6 +77,7 @@ function render() {
   filtersRoot.replaceChildren(
     tags.length ? tagFilter(tags) : document.createDocumentFragment(),
   );
+  syncStickyOffset();
 
   const visible = albums
     .map((album) => ({
@@ -217,14 +223,32 @@ function firstAlbumOfYear(year) {
   );
 }
 
+function syncStickyOffset() {
+  document.documentElement.style.setProperty(
+    "--filters-height",
+    `${filtersRoot.offsetHeight}px`,
+  );
+}
+
+function stickyOffset() {
+  const height = Number.parseFloat(
+    getComputedStyle(document.documentElement).getPropertyValue(
+      "--filters-height",
+    ),
+  );
+  return Number.isFinite(height) ? height : 0;
+}
+
 function syncYearTimeline() {
   if (yearsRoot.hidden) return;
   const sections = [...catalogRoot.querySelectorAll(".album[data-year]")];
   if (!sections.length) return;
-  const marker = 96;
+  const line = stickyOffset() + 1;
   let current = sections[0];
   for (const section of sections) {
-    if (section.getBoundingClientRect().top <= marker) current = section;
+    const head = section.querySelector(".album-head");
+    const top = (head || section).getBoundingClientRect().top;
+    if (top <= line) current = section;
   }
   markYear(current.dataset.year);
 }
@@ -255,6 +279,8 @@ function albumSection(album, songs) {
   title.textContent = album.title;
 
   head.append(year, title);
+  const youtube = albumYoutubeLink(album);
+  if (youtube) head.append(youtube);
 
   const platforms = platformLinks(album);
   if (platforms) head.append(platforms);
@@ -265,9 +291,20 @@ function albumSection(album, songs) {
   return section;
 }
 
+function albumYoutubeLink(album) {
+  if (typeof album.youtube !== "string" || !album.youtube.trim()) return null;
+  const link = serviceLink(
+    album.youtube.trim(),
+    album.title,
+    "YouTube",
+    youtubeIcon,
+  );
+  link.className = "album-youtube";
+  return link;
+}
+
 function platformLinks(album) {
   const links = [
-    ["YouTube", album.youtube],
     ["Apple Music", album.appleMusic],
     ["Spotify", album.spotify],
   ].filter(([, href]) => typeof href === "string" && href.trim());
