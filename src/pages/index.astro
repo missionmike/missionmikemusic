@@ -1,0 +1,74 @@
+---
+import AlbumSection from "../components/AlbumSection.astro";
+import AudioPlayer from "../components/AudioPlayer.astro";
+import TagFilters from "../components/TagFilters.astro";
+import YearTimeline from "../components/YearTimeline.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { catalogStats, getAlbums } from "../lib/catalog";
+import { albumSlug, plural, uniqueTags, uniqueYears } from "../lib/slug";
+import site from "../data/site.json";
+
+const albums = await getAlbums();
+const stats = catalogStats(albums);
+const tags = uniqueTags(albums);
+const years = uniqueYears(albums);
+const usedSlugs = new Set<string>();
+const sections = albums.map((album) => ({
+  album,
+  slug: albumSlug(album, usedSlugs),
+}));
+---
+
+<BaseLayout
+  title={`${site.artist} — Music`}
+  description="Public catalog of music by Mission Mike. Listen, download, and open releases on YouTube, Apple Music, and Spotify."
+  analytics
+>
+  <div class="wrap">
+    <header>
+      <p class="kicker">music.missionmike.dev</p>
+      <h1 id="artist-name">{site.artist}</h1>
+      <p class="lede">
+        Music available to the public. Stream a release, or download the files.
+      </p>
+      <p id="catalog-stats" class="stats">
+        <span class="stat-count">{stats.collections}</span>
+        {` ${plural(stats.collections, "collection")} · `}
+        <span class="stat-count">{stats.tracks}</span>
+        {` ${plural(stats.tracks, "track")}`}
+      </p>
+    </header>
+    <div id="filters">
+      <TagFilters tags={tags} />
+    </div>
+    <main id="catalog">
+      {sections.length ? (
+        sections.map(({ album, slug }) => (
+          <AlbumSection album={album} slug={slug} />
+        ))
+      ) : (
+        <p class="status">No releases yet.</p>
+      )}
+      <p id="filter-empty" class="status" hidden>
+        No songs with that tag.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Mission Mike · <a href="/license.html">Free creator license</a>
+      </p>
+    </footer>
+  </div>
+  <YearTimeline years={years} />
+  <AudioPlayer />
+  <noscript>
+    <p class="status noscript">
+      Tag filters and the audio player need JavaScript. The catalog is listed
+      above.
+    </p>
+  </noscript>
+</BaseLayout>
+
+<script>
+  import "../scripts/catalog.ts";
+</script>

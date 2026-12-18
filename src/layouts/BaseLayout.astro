@@ -1,0 +1,42 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  bodyClass?: string;
+  analytics?: boolean;
+}
+
+const { title, description, bodyClass, analytics = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    {analytics && (
+      <>
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-NRMFJLX"
+        />
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            window.dataLayer.push(arguments);
+          }
+          gtag("js", new Date());
+        </script>
+      </>
+    )}
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f3ecdf" />
+    <link rel="icon" href="/favicon.ico" />
+  </head>
+  <body class={bodyClass}>
+    <slot />
+  </body>
+</html>

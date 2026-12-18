@@ -1,0 +1,45 @@
+---
+import ServiceLink from "./ServiceLink.astro";
+import SongRow from "./SongRow.astro";
+import type { Album } from "../lib/catalog";
+
+interface Props {
+  album: Album;
+  slug: string;
+}
+
+const { album, slug } = Astro.props;
+const youtube = album.youtube?.trim() || "";
+const platforms = [
+  ["Apple Music", album.appleMusic],
+  ["Spotify", album.spotify],
+].filter(([, href]) => typeof href === "string" && href.trim());
+---
+
+<section class="album" id={slug} data-year={String(album.year)}>
+  <div class="album-head">
+    <p class="album-year">{album.year}</p>
+    <h2>{album.title}</h2>
+    {youtube && (
+      <ServiceLink
+        href={youtube}
+        songTitle={album.title}
+        label="YouTube"
+        icon="youtube"
+        class="album-youtube"
+      />
+    )}
+    {platforms.length > 0 && (
+      <nav class="platforms" aria-label={`${album.title} streaming links`}>
+        {platforms.map(([label, href]) => (
+          <a href={href!.trim()} target="_blank" rel="noreferrer">
+            {label}
+          </a>
+        ))}
+      </nav>
+    )}
+  </div>
+  {album.songs.map((song, index) => (
+    <SongRow albumTitle={album.title} song={song} number={index + 1} />
+  ))}
+</section>

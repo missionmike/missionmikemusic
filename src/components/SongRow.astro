@@ -1,0 +1,96 @@
+---
+import ServiceLink from "./ServiceLink.astro";
+import { youtubeVideoId } from "../lib/youtube";
+import type { Song } from "../lib/catalog";
+
+interface Props {
+  albumTitle: string;
+  song: Song;
+  number: number;
+}
+
+const { albumTitle, song, number } = Astro.props;
+const title = song.title || "Untitled";
+const tags = song.tags.map((tag) => tag.trim()).filter(Boolean);
+const videoId = youtubeVideoId(song.youtube);
+const youtube = song.youtube?.trim() || "";
+const services = [
+  ["youtube", "YouTube", song.youtube],
+  ["appleMusic", "Apple Music", song.appleMusic],
+  ["spotify", "Spotify", song.spotify],
+] as const;
+const availableServices = services.filter(
+  ([, , href]) => typeof href === "string" && href.trim(),
+);
+const mp3 = song.mp3?.trim() || "";
+const wav = song.wav?.trim() || "";
+---
+
+<article class="song" data-tags={JSON.stringify(tags)}>
+  {videoId ? (
+    <a
+      class="song-art"
+      href={youtube}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`${title} thumbnail on YouTube`}
+    >
+      <img
+        src={`https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`}
+        alt=""
+        width="320"
+        height="180"
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+  ) : (
+    <span class="song-art" aria-hidden="true" />
+  )}
+  <span class="track-num">{String(number).padStart(2, "0")}</span>
+  <div>
+    <h3 class="song-title">{title}</h3>
+    {tags.length > 0 && (
+      <ul class="tags">
+        {tags.map((tag) => (
+          <li>{tag}</li>
+        ))}
+      </ul>
+    )}
+  </div>
+  <div class="song-actions">
+    {availableServices.length > 0 && (
+      <div class="song-services">
+        {availableServices.map(([icon, label, href]) => (
+          <ServiceLink
+            href={href!.trim()}
+            songTitle={title}
+            label={label}
+            icon={icon}
+          />
+        ))}
+      </div>
+    )}
+    {mp3 && (
+      <>
+        <button
+          type="button"
+          data-source={mp3}
+          data-title={title}
+          data-album={albumTitle}
+          aria-label={`Play ${title}`}
+        >
+          Play
+        </button>
+        <a href={mp3} download>
+          <span class="sr-only">Download </span>MP3
+        </a>
+      </>
+    )}
+    {wav && (
+      <a href={wav} download>
+        <span class="sr-only">Download </span>WAV
+      </a>
+    )}
+  </div>
+</article>

@@ -1,0 +1,82 @@
+{
+  "order": 2,
+  "title": "West Coast Chronicles IX (Fresh Start Instrumentals)",
+  "year": 2012,
+  "youtube": "https://www.youtube.com/playlist?list=PLXigzMAZ4nsdo33_Warn82RGwt-dbaYG0",
+  "appleMusic": null,
+  "spotify": null,
+  "songs": [
+    {
+      "title": "Missing",
+      "youtube": "https://www.youtube.com/watch?v=qljy4YEmfwU",
+      "appleMusic": "https://music.apple.com/us/album/missing/1611987939?i=1611987940",
+      "spotify": null,
+      "mp3": null,
+      "tags": ["Hip Hop", "Vocal Samples", "Downtempo", "Dark"]
+    },
+    {
+      "title": "Mozart",
+      "youtube": "https://www.youtube.com/watch?v=0TE61twXCWg",
+      "appleMusic": "https://music.apple.com/us/album/mozart/1611987939?i=1611987941",
+      "spotify": null,
+      "mp3": null,
+      "tags": ["Hip Hop", "Downtempo", "Keys"]
+    },
+    {
+      "title": "New Hope",
+      "youtube": "https://www.youtube.com/watch?v=5EIhg9kfbIk",
+      "appleMusic": "https://music.apple.com/us/album/new-hope/1611987939?i=1611987942",
+      "spotify": null,
+      "mp3": null,
+      "tags": ["Hip Hop"]
+    },
+    {
+      "title": "NYE",
+      "youtube": "https://www.youtube.com/watch?v=96dYNNr6SKw",
+      "appleMusic": "https://music.apple.com/us/album/nye/1611987939?i=1611987943",
+      "spotify": null,
+      "mp3": null,
+      "tags": ["Hip Hop"]
+    },
+    {
+      "title": "Opera",
+      "youtube": "https://www.youtube.com/watch?v=WdsYjNOeCxE",
+      "appleMusic": "https://music.apple.com/us/album/opera/1611987939?i=1611987944",
+      "spotify": null,
+      "mp3": null,
+      "tags": ["Hip Hop"]
+    },
+    {
+      "title": "Rise",
+      "youtube": "https://www.youtube.com/watch?v=MrUg-MLxjIA",
+      "appleMusic": "https://music.apple.com/us/album/rise/1611987939?i=1611987945",
+      "spotify": null,
+      "mp3": null,
+      "tags": ["Hip Hop"]
+    },
+    {
+      "title": "Slow Gains",
+      "youtube": "https://www.youtube.com/watch?v=fyJaKW5RzdA",
+      "appleMusic": "https://music.apple.com/us/album/slow-gains/1611987939?i=1611987946",
+      "spotify": null,
+      "mp3": null,
+      "tags": ["Hip Hop"]
+    },
+    {
+      "title": "Sweep",
+      "youtube": "https://www.youtube.com/watch?v=mly3zOg_JYI",
+      "appleMusic": "https://music.apple.com/us/album/sweep/1611987939?i=1611987947",
+      "spotify": null,
+      "mp3": null,
+      "tags": ["Hip Hop"]
+    },
+    {
+      "title": "It's a Wrap",
+      "youtube": "https://www.youtube.com/watch?v=z-J1erqDZ1Y",
+      "appleMusic": "https://music.apple.com/us/album/its-a-wrap/1611987939?i=1611987948",
+      "spotify": null,
+      "mp3": null,
+      "tags": ["Hip Hop"]
+    }
+  ]
+}

@@ -2,24 +2,27 @@
 
 Public catalog of music by Mission Mike, served as a static site at [music.missionmike.dev](https://music.missionmike.dev).
 
-The page reads [`catalog.json`](catalog.json) and lists each album with its tracks, download links, and pages on YouTube, Apple Music, and Spotify.
+The site is built with [Astro](https://astro.build). Album files in [`src/content/albums`](src/content/albums) are rendered into HTML at build time. [`/catalog.json`](https://music.missionmike.dev/catalog.json) is generated from those files.
 
 ## Catalog
 
-[`catalog.json`](catalog.json) is the catalog. [`catalog.schema.json`](catalog.schema.json) is the JSON Schema for that file. Editors that understand `$schema` will check the file as you edit it.
+Each file in [`src/content/albums`](src/content/albums) is one release. A single is an album with one song. Releases are shown newest year first. Songs stay in the order you list them.
 
-Each item in `albums` is one release. A single is an album with one song. Releases are shown newest year first. Songs stay in the order you list them.
+[`src/content/album.schema.json`](src/content/album.schema.json) is the JSON Schema for each album file. [`public/catalog.schema.json`](public/catalog.schema.json) is the schema for the published catalog. [`src/content.config.ts`](src/content.config.ts) checks each album file during `astro check` and `astro build`.
+
+`src/data/site.json` holds the artist name shown at the top of the site.
 
 ### Album
 
-| Field        | Required | Description                          |
-| ------------ | -------- | ------------------------------------ |
-| `title`      | yes      | Release name.                        |
-| `year`       | yes      | Release year.                        |
-| `songs`      | yes      | Tracks, in play order. At least one. |
-| `youtube`    | yes      | YouTube playlist URL, or `null`.     |
-| `appleMusic` | yes      | Apple Music URL, or `null`.          |
-| `spotify`    | yes      | Spotify URL, or `null`.              |
+| Field        | Required | Description                                |
+| ------------ | -------- | ------------------------------------------ |
+| `order`      | yes      | Sort order when two releases share a year. |
+| `title`      | yes      | Release name.                              |
+| `year`       | yes      | Release year.                              |
+| `songs`      | yes      | Tracks, in play order. At least one.       |
+| `youtube`    | yes      | YouTube playlist URL, or `null`.           |
+| `appleMusic` | yes      | Apple Music URL, or `null`.                |
+| `spotify`    | yes      | Spotify URL, or `null`.                    |
 
 `title` is part of the catalog so each release has a name on the page.
 
@@ -43,6 +46,7 @@ Links may be absolute (`https://…`) or relative to the site (`/audio/song.mp3`
 
 ```json
 {
+  "order": 1,
   "title": "Example Release",
   "year": 2026,
   "youtube": "https://www.youtube.com/playlist?list=EXAMPLE",
@@ -81,14 +85,24 @@ Set a streaming field to `null` when that release is not on the service:
 ## Add a release
 
 1. Upload the MP3, and the WAV if you want one available, to a host that can serve a public file URL.
-2. Append an album object to the `albums` array in `catalog.json`.
-3. Push to `main`. GitHub Actions publishes the site.
+2. Add an album file under `src/content/albums`. Give it the next `order` value, or a lower value if it should appear before other releases from the same year.
+3. Push to `main`. GitHub Actions builds and publishes the site.
 
 ## Preview locally
 
-The page loads `catalog.json` with `fetch`, so open it through a local server:
+Use Node 22.23.4 or newer, or Node 24. This repository includes an `.nvmrc` for Node 24.
 
 ```bash
+npm ci
+npm run dev
+```
+
+Then visit the URL Astro prints, usually [http://localhost:4321](http://localhost:4321).
+
+To preview the production build:
+
+```bash
+npm run build
 npm run preview
 ```
 
@@ -96,39 +110,43 @@ Then visit [http://localhost:8787](http://localhost:8787).
 
 ## Checks
 
-[`.github/workflows/lint.yml`](.github/workflows/lint.yml) runs ESLint and Prettier on pull requests into `main`, and again when commits land on `main`.
+[`.github/workflows/lint.yml`](.github/workflows/lint.yml) runs ESLint, Prettier, and Astro check on pull requests into `main`, and again when commits land on `main`.
 
 ```bash
 npm ci
 npm run lint
 npm run format:check
+npm run check
 ```
 
 `npm run format` rewrites files so they match Prettier.
 
 ## Hosting
 
-Pushes to `main` publish this directory with [`.github/workflows/pages.yml`](.github/workflows/pages.yml). GitHub Pages serves `index.html` for `/` and `catalog.json` as a file at [music.missionmike.dev](https://music.missionmike.dev).
+Pushes to `main` build this project with [`.github/workflows/pages.yml`](.github/workflows/pages.yml). GitHub Pages serves the generated site at [music.missionmike.dev](https://music.missionmike.dev), including `catalog.json` and `catalog.schema.json`.
 
-The custom domain is set in the repository’s Pages settings. Actions ignores a `CNAME` file. DNS for the subdomain is one record:
+The custom domain is set in the repository’s Pages settings. DNS for the subdomain is one record:
 
 | Name                    | Type    | Value                   |
 | ----------------------- | ------- | ----------------------- |
 | `music.missionmike.dev` | `CNAME` | `missionmike.github.io` |
 
-To check the catalog against the schema:
+To check the published catalog against the schema after a build:
 
 ```bash
-npx ajv-cli validate -s catalog.schema.json -d catalog.json --spec=draft2020
+npx astro build
+npx ajv-cli validate -s public/catalog.schema.json -d dist/catalog.json --spec=draft2020
 ```
 
 ## Files
 
-- `index.html` — the page
-- `styles.css` — layout
-- `main.js` — loads and renders the catalog
-- `catalog.json` — the releases
-- `catalog.schema.json` — schema for the catalog
-- `favicon.ico` — tab icon
-- `.github/workflows/pages.yml` — publishes the site to GitHub Pages
-- `.github/workflows/lint.yml` — runs ESLint and Prettier
+- `src/pages/` — catalog, license, and generated `catalog.json`
+- `src/layouts/` — shared page shell
+- `src/components/` — album, song, filter, and player pieces
+- `src/scripts/catalog.ts` — tag filters, year timeline, and audio player
+- `src/styles/global.css` — layout
+- `src/content/albums/` — one JSON file per release
+- `src/data/site.json` — artist name
+- `public/` — favicon, font, schema, and custom domain
+- `.github/workflows/pages.yml` — builds and publishes the site to GitHub Pages
+- `.github/workflows/lint.yml` — runs ESLint, Prettier, and Astro check
