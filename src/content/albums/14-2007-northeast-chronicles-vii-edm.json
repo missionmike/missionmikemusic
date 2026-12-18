@@ -1,0 +1,90 @@
+{
+  "order": 14,
+  "title": "Northeast Chronicles VII (EDM)",
+  "year": 2007,
+  "youtube": "https://www.youtube.com/playlist?list=PLXigzMAZ4nse_QIEHVAtkEecAcJdk6fKD",
+  "appleMusic": null,
+  "spotify": null,
+  "songs": [
+    {
+      "title": "One",
+      "youtube": "https://www.youtube.com/watch?v=5QrHaqyfVa4",
+      "appleMusic": "https://music.apple.com/us/album/one/1612377372?i=1612377374",
+      "spotify": null,
+      "mp3": null,
+      "tags": ["House", "Electronic"]
+    },
+    {
+      "title": "Two",
+      "youtube": "https://www.youtube.com/watch?v=PLKt7ctHoqU",
+      "appleMusic": "https://music.apple.com/us/album/two/1612377372?i=1612377375",
+      "spotify": null,
+      "mp3": null,
+      "tags": ["House", "Electronic"]
+    },
+    {
+      "title": "Three",
+      "youtube": "https://www.youtube.com/watch?v=HUHEkNfgqfo",
+      "appleMusic": "https://music.apple.com/us/album/three/1612377372?i=1612377376",
+      "spotify": null,
+      "mp3": null,
+      "tags": ["House", "Electronic"]
+    },
+    {
+      "title": "Four",
+      "youtube": "https://www.youtube.com/watch?v=slGmcPbJ25M",
+      "appleMusic": "https://music.apple.com/us/album/four/1612377372?i=1612377377",
+      "spotify": null,
+      "mp3": null,
+      "tags": ["House", "Electronic"]
+    },
+    {
+      "title": "4 I am Trance",
+      "youtube": "https://www.youtube.com/watch?v=LdSIHryqPrw",
+      "appleMusic": "https://music.apple.com/us/album/4-i-am-trance/1612377372?i=1612377378",
+      "spotify": null,
+      "mp3": null,
+      "tags": ["House", "Electronic"]
+    },
+    {
+      "title": "Six",
+      "youtube": "https://www.youtube.com/watch?v=zrpMx6hp6w8",
+      "appleMusic": "https://music.apple.com/us/album/six/1612377372?i=1612377379",
+      "spotify": null,
+      "mp3": null,
+      "tags": ["House", "Electronic"]
+    },
+    {
+      "title": "Seven",
+      "youtube": "https://www.youtube.com/watch?v=xVpYPP2W8c4",
+      "appleMusic": "https://music.apple.com/us/album/seven/1612377372?i=1612377380",
+      "spotify": null,
+      "mp3": null,
+      "tags": ["House", "Electronic"]
+    },
+    {
+      "title": "Moving On",
+      "youtube": "https://www.youtube.com/watch?v=_CNABRUMrh4",
+      "appleMusic": null,
+      "spotify": null,
+      "mp3": null,
+      "tags": ["House", "Electronic"]
+    },
+    {
+      "title": "Migrating",
+      "youtube": "https://www.youtube.com/watch?v=yJiboyfsESI",
+      "appleMusic": "https://music.apple.com/us/album/migrating/1612377372?i=1612377382",
+      "spotify": null,
+      "mp3": null,
+      "tags": ["House", "Electronic"]
+    },
+    {
+      "title": "Homeward",
+      "youtube": "https://www.youtube.com/watch?v=eoZAnKK2C8s",
+      "appleMusic": "https://music.apple.com/us/album/homeward/1612377372?i=1612377383",
+      "spotify": null,
+      "mp3": null,
+      "tags": ["House", "Electronic"]
+    }
+  ]
+}

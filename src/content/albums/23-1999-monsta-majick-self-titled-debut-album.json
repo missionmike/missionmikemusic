@@ -1,0 +1,66 @@
+{
+  "order": 23,
+  "title": "Monsta Majick: Self-Titled Debut Album",
+  "year": 1999,
+  "youtube": "https://www.youtube.com/playlist?list=PLXigzMAZ4nscxwrDKUqF32Wf5u7nHr8aE",
+  "appleMusic": null,
+  "spotify": null,
+  "songs": [
+    {
+      "title": "Track 1",
+      "youtube": "https://www.youtube.com/watch?v=CN4amRf1jpg",
+      "appleMusic": null,
+      "spotify": null,
+      "mp3": null,
+      "tags": []
+    },
+    {
+      "title": "Track 2",
+      "youtube": "https://www.youtube.com/watch?v=C0l1l-jhU3c",
+      "appleMusic": null,
+      "spotify": null,
+      "mp3": null,
+      "tags": []
+    },
+    {
+      "title": "Track 3",
+      "youtube": "https://www.youtube.com/watch?v=dh99H6FzP24",
+      "appleMusic": null,
+      "spotify": null,
+      "mp3": null,
+      "tags": []
+    },
+    {
+      "title": "Track 4",
+      "youtube": "https://www.youtube.com/watch?v=kQq-bwyo-_I",
+      "appleMusic": null,
+      "spotify": null,
+      "mp3": null,
+      "tags": []
+    },
+    {
+      "title": "Track 5",
+      "youtube": "https://www.youtube.com/watch?v=S8U7H25bjFo",
+      "appleMusic": null,
+      "spotify": null,
+      "mp3": null,
+      "tags": []
+    },
+    {
+      "title": "Track 6",
+      "youtube": "https://www.youtube.com/watch?v=148k0I_HhmY",
+      "appleMusic": null,
+      "spotify": null,
+      "mp3": null,
+      "tags": []
+    },
+    {
+      "title": "Track 7",
+      "youtube": "https://www.youtube.com/watch?v=sHsMPWmdyTw",
+      "appleMusic": null,
+      "spotify": null,
+      "mp3": null,
+      "tags": []
+    }
+  ]
+}

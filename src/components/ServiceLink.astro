@@ -1,0 +1,24 @@
+---
+import ServiceIcon from "./ServiceIcon.astro";
+
+interface Props {
+  href: string;
+  songTitle: string;
+  label: string;
+  icon: "youtube" | "appleMusic" | "spotify";
+  class?: string;
+}
+
+const { href, songTitle, label, icon, class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noreferrer"
+  title={label}
+  aria-label={`${songTitle} on ${label}`}
+  class={className}
+>
+  <ServiceIcon name={icon} />
+</a>

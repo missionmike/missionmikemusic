@@ -1,0 +1,26 @@
+---
+interface Props {
+  years: number[];
+}
+
+const { years } = Astro.props;
+---
+
+<nav
+  id="years"
+  class="year-timeline"
+  aria-label="Years"
+  hidden={years.length === 0}
+>
+  {years.length > 0 && (
+    <ol>
+      {years.map((year) => (
+        <li>
+          <button type="button" data-year={String(year)}>
+            {year}
+          </button>
+        </li>
+      ))}
+    </ol>
+  )}
+</nav>

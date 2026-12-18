@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Mission Mike";
-  src: url("MissionMike-Regular.ttf") format("truetype");
+  src: url("/MissionMike-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -164,6 +164,12 @@ header {
 .album {
   padding: 0 0 0.4rem;
   scroll-margin-top: var(--filters-height, 0px);
+}
+
+.album[hidden],
+.song[hidden],
+#filter-empty[hidden] {
+  display: none;
 }
 
 .year-timeline {
