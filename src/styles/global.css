@@ -71,13 +71,13 @@ footer,
 
 h1 {
   margin: 1.8rem 0 0.7rem;
-  font-family: "Mission Mike", "Iowan Old Style", Palatino, Georgia, serif;
+  font-family: "Iowan Old Style", Palatino, Georgia, serif;
   font-weight: 400;
   font-synthesis: none;
   font-size: clamp(3.2rem, 10vw, 5.6rem);
   letter-spacing: 0;
   line-height: 1.05;
-  text-transform: uppercase;
+  text-transform: lowercase;
 }
 
 header {
