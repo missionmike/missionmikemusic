@@ -98,7 +98,7 @@ npm run sync:audio
 
 The script skips a remote object when its size already matches the local file. Pass `--force` to upload every file again. Pass `--delete` to remove bucket objects that are no longer in `audio/`.
 
-R2 buckets are private until you attach a public bucket URL or custom domain. After that, put the public file URLs in each song’s `mp3` and `wav` fields.
+The bucket is published at [https://audiocdn.missionmike.dev/](https://audiocdn.missionmike.dev/). Put each hosted file’s URL in the matching song’s `mp3` or `wav` field. Encode spaces and other reserved characters in the path.
 
 ## Add a release
 
