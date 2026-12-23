@@ -39,7 +39,10 @@ function initCatalog(
   let activeTag = "all";
   let activeButton: HTMLButtonElement | null = null;
 
-  audio.addEventListener("play", () => setPlayButton(activeButton, true));
+  audio.addEventListener("play", () => {
+    setPlayButton(activeButton, true);
+    pushTrackPlay(audio);
+  });
   audio.addEventListener("pause", () => setPlayButton(activeButton, false));
   audio.addEventListener("ended", () => {
     setPlayButton(activeButton, false);
@@ -253,6 +256,11 @@ function initCatalog(
       audio.src = source;
     }
 
+    audio.dataset.title = title;
+    audio.dataset.album = album;
+    audio.dataset.year =
+      button.closest(".album")?.getAttribute("data-year") || "";
+
     player.hidden = false;
     playerLabel.textContent = `${album} — ${title}`;
     audio.play().catch(() => {});
@@ -268,4 +276,18 @@ function initCatalog(
     activeButton = match;
     setPlayButton(match, true);
   }
+}
+
+function pushTrackPlay(audio: HTMLAudioElement) {
+  const source = audio.dataset.source || audio.currentSrc;
+  if (!source) return;
+
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: "track_play",
+    track_title: audio.dataset.title || "",
+    album_title: audio.dataset.album || "",
+    album_year: audio.dataset.year || "",
+    track_url: source,
+  });
 }
