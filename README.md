@@ -82,9 +82,27 @@ Set a streaming field to `null` when that release is not on the service:
 "spotify": "https://open.spotify.com/album/example"
 ```
 
+## Audio files
+
+Local MP3 and WAV files live in `audio/`, grouped by release folder. That folder is gitignored. `npm run sync:audio` uploads those files to the Cloudflare R2 bucket `missionmikemusic` through the R2 S3 API.
+
+1. In the Cloudflare dashboard, open **R2 → Manage R2 API tokens**.
+2. Create a token with **Object Read & Write** permission, scoped to the `missionmikemusic` bucket.
+3. Copy `.env.example` to `.env` and fill in the account ID, access key ID, and secret access key.
+4. Preview the upload, then sync:
+
+```bash
+npm run sync:audio -- --dry-run
+npm run sync:audio
+```
+
+The script skips a remote object when its size already matches the local file. Pass `--force` to upload every file again. Pass `--delete` to remove bucket objects that are no longer in `audio/`.
+
+R2 buckets are private until you attach a public bucket URL or custom domain. After that, put the public file URLs in each song’s `mp3` and `wav` fields.
+
 ## Add a release
 
-1. Upload the MP3, and the WAV if you want one available, to a host that can serve a public file URL.
+1. Add the MP3, and the WAV if you want one available, under `audio/`, then run `npm run sync:audio`.
 2. Add an album file under `src/content/albums`. Give it the next `order` value, or a lower value if it should appear before other releases from the same year.
 3. Push to `main`. GitHub Actions builds and publishes the site.
 
@@ -148,5 +166,6 @@ npx ajv-cli validate -s public/catalog.schema.json -d dist/catalog.json --spec=d
 - `src/content/albums/` — one JSON file per release
 - `src/data/site.json` — artist name
 - `public/` — favicon, font, schema, and custom domain
+- `scripts/sync-audio-to-r2.mjs` — uploads `audio/` to the `missionmikemusic` R2 bucket
 - `.github/workflows/pages.yml` — builds and publishes the site to GitHub Pages
 - `.github/workflows/lint.yml` — runs ESLint, Prettier, and Astro check

@@ -11,10 +11,13 @@
     "check": "astro check",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "sync:audio": "node --env-file-if-exists=.env scripts/sync-audio-to-r2.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@aws-sdk/client-s3": "^3.1196.0",
+    "@aws-sdk/lib-storage": "^3.1196.0",
     "@eslint/js": "^10.0.1",
     "@typescript-eslint/parser": "^8.76.0",
     "eslint": "^10.17.0",
