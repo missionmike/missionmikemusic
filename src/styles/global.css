@@ -354,9 +354,6 @@ body:has(.player:not([hidden])) .year-timeline {
 }
 
 .tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
   margin: 0.25rem 0 0;
   padding: 0;
   list-style: none;
@@ -364,6 +361,15 @@ body:has(.player:not([hidden])) .year-timeline {
   font-size: 0.78rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+.tags li {
+  display: inline-block;
+}
+
+.tags li:not(:last-child)::after {
+  content: "/";
+  margin: 0 0.35rem;
 }
 
 .song-actions {
@@ -394,6 +400,24 @@ body:has(.player:not([hidden])) .year-timeline {
 }
 
 .song-services svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  display: block;
+}
+
+.song-actions a.song-download {
+  display: inline-flex;
+  gap: 0.28rem;
+  align-items: center;
+  color: var(--ink);
+}
+
+.song-actions a.song-download:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.song-download svg {
   width: 1.05rem;
   height: 1.05rem;
   display: block;
