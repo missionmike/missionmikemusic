@@ -6,7 +6,8 @@ import YearTimeline from "../components/YearTimeline.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { catalogStats, getAlbums } from "../lib/catalog";
 import { albumSlug, plural, uniqueTags, uniqueYears } from "../lib/slug";
-import site from "../data/site.json";
+import { artist, website } from "../data/site";
+import { ARTIST_ID, CATALOG_ID, catalogJsonLd } from "../lib/schema";
 
 const albums = await getAlbums();
 const stats = catalogStats(albums);
@@ -20,14 +21,23 @@ const sections = albums.map((album) => ({
 ---
 
 <BaseLayout
-  title={`${site.artist} — Music`}
-  description="Public catalog of music by Mission Mike. Listen, download, and open releases on YouTube, Apple Music, and Spotify."
+  title={`${artist.name} — Music`}
+  description={website.description}
   analytics
+  pageType="CollectionPage"
+  aboutId={ARTIST_ID}
+  mainEntityId={CATALOG_ID}
+  jsonLd={catalogJsonLd(sections)}
 >
   <div class="wrap">
     <header>
-      <p class="kicker">music.missionmike.dev</p>
-      <h1 id="artist-name">{site.artist}</h1>
+      <p class="kicker">
+        music.missionmike.dev |{" "}
+        <a href="https://www.missionmike.dev/about/" class="link">
+          about
+        </a>
+      </p>
+      <h1 id="artist-name">{artist.name}</h1>
       <p class="lede">
         Music available to the public. Stream a release, or download the files.
       </p>

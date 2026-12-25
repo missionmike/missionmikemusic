@@ -10,7 +10,7 @@ Each file in [`src/content/albums`](src/content/albums) is one release. A single
 
 [`src/content/album.schema.json`](src/content/album.schema.json) is the JSON Schema for each album file. [`public/catalog.schema.json`](public/catalog.schema.json) is the schema for the published catalog. [`src/content.config.ts`](src/content.config.ts) checks each album file during `astro check` and `astro build`.
 
-`src/data/site.json` holds the artist name shown at the top of the site.
+`src/data/site.ts` holds the artist name, person details, and site description used on the page and in Schema.org JSON-LD.
 
 ### Album
 
@@ -164,7 +164,8 @@ npx ajv-cli validate -s public/catalog.schema.json -d dist/catalog.json --spec=d
 - `src/scripts/catalog.ts` — tag filters, year timeline, and audio player
 - `src/styles/global.css` — layout
 - `src/content/albums/` — one JSON file per release
-- `src/data/site.json` — artist name
+- `src/data/site.ts` — artist name, person details, and site description
+- `src/lib/schema.ts` — Schema.org JSON-LD graph
 - `public/` — favicon, font, schema, and custom domain
 - `scripts/sync-audio-to-r2.mjs` — uploads `audio/` to the `missionmikemusic` R2 bucket
 - `.github/workflows/pages.yml` — builds and publishes the site to GitHub Pages

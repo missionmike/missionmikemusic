@@ -1,14 +1,47 @@
 ---
 import "../styles/global.css";
+import JsonLd from "../components/JsonLd.astro";
+import {
+  absoluteUrl,
+  buildPageGraph,
+  pagePathname,
+  type JsonLdNode,
+  type PageType,
+} from "../lib/schema";
 
 interface Props {
   title: string;
   description: string;
   bodyClass?: string;
   analytics?: boolean;
+  pageType?: PageType;
+  aboutId?: string;
+  mainEntityId?: string;
+  jsonLd?: JsonLdNode | JsonLdNode[];
 }
 
-const { title, description, bodyClass, analytics = false } = Astro.props;
+const {
+  title,
+  description,
+  bodyClass,
+  analytics = false,
+  pageType,
+  aboutId,
+  mainEntityId,
+  jsonLd,
+} = Astro.props;
+const pathname = pagePathname(Astro.url.pathname);
+const canonicalUrl = absoluteUrl(pathname);
+const extraJsonLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const pageGraph = buildPageGraph({
+  pathname,
+  title,
+  description,
+  pageType,
+  aboutId,
+  mainEntityId,
+  extra: extraJsonLd,
+});
 ---
 
 <!doctype html>
@@ -33,6 +66,8 @@ const { title, description, bodyClass, analytics = false } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <JsonLd data={pageGraph} />
     <meta name="theme-color" content="#f3ecdf" />
     <link rel="icon" href="/favicon.ico" />
   </head>

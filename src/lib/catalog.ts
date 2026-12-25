@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
-import site from "../data/site.json";
+import { artist } from "../data/site";
 
 export type AlbumEntry = CollectionEntry<"albums">;
 export type Album = AlbumEntry["data"] & { id: string };
@@ -16,7 +16,7 @@ export async function getCatalog() {
   const albums = await getAlbums();
   return {
     $schema: "./catalog.schema.json",
-    artist: site.artist,
+    artist: artist.name,
     albums: albums.map((album) => ({
       title: album.title,
       year: album.year,

@@ -80,6 +80,18 @@ h1 {
   text-transform: uppercase;
 }
 
+.link,
+a.link {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.link:hover,
+.link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 header {
   margin-bottom: 2.4rem;
 }

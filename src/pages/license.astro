@@ -1,11 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { ARTIST_ID } from "../lib/schema";
 ---
 
 <BaseLayout
   title="Free Creator Music License — Mission Mike"
   description="Free license to use Mission Mike music as background audio in videos, livestreams, podcasts, and personal projects."
   bodyClass="page-license"
+  aboutId={ARTIST_ID}
 >
   <div class="wrap">
     <header>
